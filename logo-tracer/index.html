@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JR Logo Tracer for SketchUp and 3ds Max | Things by JR</title>
+<meta name="description" content="Turn any logo image into clean outlines, 3D letters and DXF for CNC and laser, inside SketchUp or 3ds Max. 10-day free trial, then a one-time $5 license.">
+<link rel="canonical" href="https://thingsbyjr.com/logo-tracer/">
+<meta property="og:type" content="product">
+<meta property="og:title" content="JR Logo Tracer for SketchUp and 3ds Max">
+<meta property="og:description" content="Logo image to 3D logo and DXF in one click. 10-day free trial, then $5.">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/jamsheer12/jr-paint-catalogue@2abe96b93fccbcdaa29d8a57b78b7875cbc34477/logo-tracer/img/cover-sketchup.jpg">
+<meta property="og:url" content="https://thingsbyjr.com/logo-tracer/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--navy:#0b1240; --blue:#1e3fd0; --yellow:#ffc21a;
+--ink:#0b1240; --muted:#5b6283; --line:#e4e6ef; --bg:#ffffff; --soft:#f5f6fa;
+--radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+main,section{scroll-margin-top:72px}
+body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.15;margin:0}
+/* header */
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-family:Unbounded,sans-serif;font-weight:700;font-size:17px}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:13px}
+nav.links a{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
+nav.links a:hover{color:var(--navy)}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:64px 0 56px}
+.eyebrow{display:inline-block;background:rgba(255,194,26,.14);color:var(--yellow);font-weight:600;font-size:13px;letter-spacing:.04em;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.hero p.lead{font-size:19px;color:#c9cee6;max-width:680px;margin:16px 0 30px}
+/* platform switch */
+.switch{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px;gap:4px}
+.switch button{font:600 15px Inter,sans-serif;color:#dfe3f5;background:transparent;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.switch button[aria-selected="true"]{background:var(--yellow);color:var(--navy)}
+.switch button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.switch-label{display:block;font-size:14px;color:#aab1d4;margin-bottom:10px}
+/* product panel */
+.product{padding:56px 0 24px}
+.panel{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+.panel[hidden]{display:none}
+.cover{border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px -24px rgba(11,18,64,.45);background:var(--soft)}
+.info h2{font-size:30px}
+.info .for{color:var(--blue)}
+.price{display:flex;align-items:baseline;gap:10px;margin:14px 0 18px}
+.price b{font-family:Unbounded,sans-serif;font-size:34px}
+.price span{color:var(--muted)}
+.cta{display:flex;flex-direction:column;gap:12px;margin:22px 0 10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;padding:16px 20px;border-radius:12px;border:2px solid transparent;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 10px 24px -12px rgba(30,63,208,.8)}
+.btn.buy{background:var(--yellow);color:var(--navy)}
+.btn small{font-weight:500;opacity:.85}
+.fine{font-size:13px;color:var(--muted)}
+ul.feat{list-style:none;padding:0;margin:20px 0 0}
+ul.feat li{position:relative;padding-left:28px;margin:9px 0}
+ul.feat li::before{content:"";position:absolute;left:0;top:8px;width:16px;height:10px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
+.req{margin-top:20px;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.req b{color:var(--ink)}
+/* steps */
+section.block{padding:56px 0}
+section.block.alt{background:var(--soft)}
+section.block h2{font-size:28px;margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.install{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.install h3{font-size:17px;margin-bottom:8px}
+.install ol{margin:0;padding-left:20px}
+.install li{margin:6px 0}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--blue);font-weight:700}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0}
+footer{background:var(--navy);color:#aab1d4;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff;text-decoration:none}
+@media (max-width:880px){
+.panel{grid-template-columns:1fr;gap:28px}
+.steps{grid-template-columns:1fr}
+nav.links a:not(:first-child){display:none}
+.hero{padding:44px 0 40px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/"><span class="mark">JR</span>Things by JR</a>
+<nav class="links">
+<a href="/">Home</a>
+<a href="#how">How it works</a>
+<a href="#faq">FAQ</a>
+</nav>
+</div>
+</header>
+<section class="hero">
+<div class="wrap">
+<span class="eyebrow">10-day free trial · then $5</span>
+<h1>JR Logo Tracer</h1>
+<p class="lead">Turn any logo image into clean outlines, 3D letters and a DXF for CNC and laser, right inside your 3D software.</p>
+<span class="switch-label" id="switch-label">Choose your software</span>
+<div class="switch" role="tablist" aria-labelledby="switch-label">
+<button role="tab" id="tab-sketchup" aria-controls="panel-sketchup" aria-selected="true" data-platform="sketchup">SketchUp</button>
+<button role="tab" id="tab-3dsmax" aria-controls="panel-3dsmax" aria-selected="false" tabindex="-1" data-platform="3dsmax">3ds Max</button>
+</div>
+</div>
+</section>
+<main class="product" id="get">
+<div class="wrap">
+<!-- SketchUp -->
+<div class="panel" role="tabpanel" id="panel-sketchup" aria-labelledby="tab-sketchup">
+<div class="cover">
+<picture>
+<source type="image/webp" srcset="https://cdn.jsdelivr.net/gh/jamsheer12/jr-paint-catalogue@2abe96b93fccbcdaa29d8a57b78b7875cbc34477/logo-tracer/img/cover-sketchup-800.webp 800w, https://cdn.jsdelivr.net/gh/jamsheer12/jr-paint-catalogue@2abe96b93fccbcdaa29d8a57b78b7875cbc34477/logo-tracer/img/cover-sketchup.webp 1600w" sizes="(max-width:880px) 100vw, 640px">
+<img src="https://cdn.jsdelivr.net/gh/jamsheer12/jr-paint-catalogue@2abe96b93fccbcdaa29d8a57b78b7875cbc34477/logo-tracer/img/cover-sketchup.jpg" width="1600" height="900" alt="JR Logo Tracer for SketchUp: a printed NOVA CAFÉ logo turned into 3D letters in SketchUp">
+</picture>
+</div>
+<div class="info">
+<h2>JR Logo Tracer <span class="for">for SketchUp</span></h2>
+<div class="price"><b>$5</b><span>one-time license, after a 10-day free trial</span></div>
+<div class="cta">
+<a class="btn primary" href="https://cdn.jsdelivr.net/gh/jamsheer12/jr-paint-catalogue@2abe96b93fccbcdaa29d8a57b78b7875cbc34477/logo-tracer/downloads/JR_LogoTracer_SketchUp_v2.1.rbz" download>Download free trial <small>· .rbz, v2.1</small></a>
+<a class="btn buy" href="https://7286811701539.gumroad.com/l/bjjsnc" target="_blank" rel="noopener">Buy license · $5</a>
+</div>
+<p class="fine">Every feature is unlocked for 10 days. Buy when you're happy, then paste your key in the plugin.</p>
+<ul class="feat">
+<li>Black and white or colour tracing</li>
+<li>Clean-up controls for smooth curves and sharp corners</li>
+<li>Import as flat faces or 3D letters</li>
+<li>Logo border: rectangle, rounded, pill or ellipse, as a frame or a plate</li>
+<li>DXF export for CNC router and laser cutting</li>
+<li>Transparent logos detected automatically</li>
+</ul>
+<div class="req"><b>Requirements:</b> SketchUp 2017 or newer.</div>
+</div>
+</div>
+<!-- 3ds Max -->
+<div class="panel" role="tabpanel" id="panel-3dsmax" aria-labelledby="tab-3dsmax" hidden>
+<div class="cover">
+<picture>
+<source type="image/webp" srcset="https://cdn.jsdelivr.net/gh/jamsheer12/jr-paint-catalogue@2abe96b93fccbcdaa29d8a57b78b7875cbc34477/logo-tracer/img/cover-3dsmax-800.webp 800w, https://cdn.jsdelivr.net/gh/jamsheer12/jr-paint-catalogue@2abe96b93fccbcdaa29d8a57b78b7875cbc34477/logo-tracer/img/cover-3dsmax.webp 1600w" sizes="(max-width:880px) 100vw, 640px">
+<img src="https://cdn.jsdelivr.net/gh/jamsheer12/jr-paint-catalogue@2abe96b93fccbcdaa29d8a57b78b7875cbc34477/logo-tracer/img/cover-3dsmax.jpg" width="1600" height="900" loading="lazy" alt="JR Logo Tracer for 3ds Max: a printed NOVA CAFÉ logo turned into brushed steel 3D letters with traced outlines">
+</picture>
+</div>
+<div class="info">
+<h2>JR Logo Tracer <span class="for">for 3ds Max</span></h2>
+<div class="price"><b>$5</b><span>one-time license, after a 10-day free trial</span></div>
+<div class="cta">
+<a class="btn primary" href="https://cdn.jsdelivr.net/gh/jamsheer12/jr-paint-catalogue@2abe96b93fccbcdaa29d8a57b78b7875cbc34477/logo-tracer/downloads/JR_LogoTracer_3dsMax_v1.1.zip" download>Download free trial <small>· .zip, v1.1</small></a>
+<a class="btn buy" href="https://7286811701539.gumroad.com/l/irfmqz" target="_blank" rel="noopener">Buy license · $5</a>
+</div>
+<p class="fine">Every feature is unlocked for 10 days. Buy when you're happy, then paste your key in the tool.</p>
+<ul class="feat">
+<li>One object per letter, with holes kept open (O, A, B, R)</li>
+<li>Extrude depth in mm and an optional side chamfer</li>
+<li>Small images and screenshots smoothed so curves stay round</li>
+<li>Live preview with threshold, invert and simplify controls</li>
+<li>Save DXF (mm) for AutoCAD, CNC and laser</li>
+<li>Arabic and English logos</li>
+</ul>
+<div class="req"><b>Requirements:</b> 3ds Max 2022 or newer on Windows.</div>
+</div>
+</div>
+</div>
+</main>
+<section class="block alt" id="how">
+<div class="wrap">
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Download and install</h3><p>Pick SketchUp or 3ds Max above and download the free trial.</p></div>
+<div class="step"><div class="n">2</div><h3>Trace your logo</h3><p>Open a PNG or JPG, check the preview, set the size and depth, and build it.</p></div>
+<div class="step"><div class="n">3</div><h3>Keep it for $5</h3><p>After 10 days, buy a license on Gumroad and paste the key from your receipt.</p></div>
+</div>
+<div class="install" id="install-sketchup">
+<h3>Install in SketchUp</h3>
+<ol>
+<li>Open <b>Window → Extension Manager</b> and click <b>Install Extension</b>.</li>
+<li>Choose <b>JR_LogoTracer_SketchUp_v2.1.rbz</b>.</li>
+<li>Open <b>Extensions → JR Logo Tracer</b>. Your 10-day trial starts.</li>
+</ol>
+</div>
+<div class="install" id="install-3dsmax" hidden>
+<h3>Install in 3ds Max</h3>
+<ol>
+<li>Unzip <b>JR_LogoTracer_3dsMax_v1.1.zip</b> and keep the files together.</li>
+<li>In 3ds Max, open <b>Scripting → Run Script</b> and pick <b>JR_LogoTracer_Install.ms</b>.</li>
+<li>Open <b>Customize → Customize User Interface → Toolbars</b>, choose category <b>JR Tools</b> and drag <b>JR Logo Tracer</b> onto a toolbar.</li>
+</ol>
+</div>
+</div>
+</section>
+<section class="block" id="faq">
+<div class="wrap">
+<h2>Questions</h2>
+<details><summary>Is the trial really the full plugin?</summary><p>Yes. Every feature works for 10 days from the first time you open it. After that, tracing still previews, but building and exporting need a license.</p></details>
+<details><summary>Does one license cover both SketchUp and 3ds Max?</summary><p>No. Each version has its own $5 license. Buy the one for the software you use.</p></details>
+<details><summary>Where do I find my license key?</summary><p>It's on your Gumroad receipt and in your Gumroad library. Paste it in the plugin's license box and click Activate.</p></details>
+<details><summary>Does it work with Arabic logos?</summary><p>Yes. It traces the shapes in the image, so Arabic, English or any other script works, including small dots and tag lines.</p></details>
+<details><summary>What images work best?</summary><p>A large, sharp PNG with a transparent background gives the cleanest curves. JPGs and screenshots work too.</p></details>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<span>© <span id="yr">2026</span> Things by JR · Jamsheer</span>
+<a href="/">thingsbyjr.com</a>
+</div>
+</footer>
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('.switch [role="tab"]'));
+function show(p, focus){
+tabs.forEach(function(t){
+var on=t.dataset.platform===p;
+t.setAttribute('aria-selected', on);
+t.tabIndex=on?0:-1;
+document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+document.getElementById('install-'+t.dataset.platform).hidden=!on;
+if(on&&focus) t.focus();
+});
+try{ history.replaceState(null,'','#'+p); }catch(e){}
+}
+tabs.forEach(function(t,i){
+t.addEventListener('click',function(){ show(t.dataset.platform); });
+t.addEventListener('keydown',function(e){
+if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];
+show(n.dataset.platform,true); e.preventDefault();
+}
+});
+});
+var h=(location.hash||'').replace('#','').toLowerCase();
+if(h==='3dsmax'||h==='max'||h==='3ds-max') show('3dsmax');
+document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
